@@ -7,13 +7,18 @@
 body {
     color: #333;
     line-height: 1.6;
+    font-family: 'Alegreya', serif;
+}
+
+section {
+    padding-top: 170px;
 }
 
 /* HEADER */
 header {
     background: linear-gradient(135deg, #1a472a 0%, #2d6a47 100%);
     padding: 20px 0;
-    position: fixed;
+    position: sticky;
     width: 100%;
     top: 0;
     z-index: 1000;
@@ -26,6 +31,8 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    position: relative;
 }
 
 .navbar-logo {
@@ -36,6 +43,49 @@ header {
     padding: 0.5rem;
 }
 
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: background 0.3s ease;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
 .navbar-logo img {
     width: 100%;
     border-radius: 50%;
@@ -44,7 +94,7 @@ header {
 }
 
 .navbar-logo img:hover {
-    tran
+    transform: scale(1.1);
 }
 
 nav a {
@@ -86,10 +136,6 @@ nav a:hover {
     color: #1a472a;
 }
 
-section {
-    padding-top: 150px;
-}
-
 /* HERO SECTION */
 .hero {
     background:
@@ -98,6 +144,7 @@ section {
     background-size: cover;
     background-position: center;
     position: relative;
+    padding-top: 170px;
 }
 
 .hero-content {
@@ -111,20 +158,17 @@ section {
 }
 
 .hero h1 {
-    font-family: 'Alegreya', serif;
     font-size: 5rem;
     font-weight: bold;
     letter-spacing: 2px;
 }
 
 .hero p {
-    font-family: 'Alegreya';
     font-size: 1.5rem;
     opacity: 0.95;
 }
 
 .hero h3 {
-    font-family: 'Alegreya';
     font-size: 2.5rem;
 }
 
@@ -168,7 +212,7 @@ section {
 }
 
 /* PORTFOLIO SECTION */
-.portfolio-section {
+.portfolio-content {
     max-width: 1200px;
     margin: 60px auto;
     padding: 0 20px;
@@ -320,13 +364,49 @@ footer {
         font-size: 32px;
     }
 
-    nav {
+    .main-nav {
         display: none;
+        width: 100%;
+        position: absolute;
+        top: calc(100% + 0.75rem);
+        left: 0;
+        right: 0;
+        background: rgba(26, 71, 42, 0.98);
+        border-radius: 0.75rem;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        z-index: 10;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .main-nav a:last-child {
+        border-bottom: 0;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .social-icons {
+        margin-left: auto;
     }
 
     .hero {
-        margin-top: 60px;
-        padding: 50px 20px;
+        /* margin-top: 60px; */
+        /* padding: 50px 20px; */
     }
 
     .products-grid {
@@ -367,14 +447,15 @@ footer {
 /* HISTÓRIA SECTION */
 .historia-section {
     max-width: 1000px;
-    margin: 60px auto;
-    padding: 60px 20px;
     background: #fafafa;
+    padding-top: 170px;
+    margin: 0 auto;
 }
 
 .historia-content {
+    margin: 60px auto;
+    padding: 60px 20px;
     max-width: 900px;
-    margin: 0 auto;
 }
 
 .historia-timeline {
@@ -413,14 +494,22 @@ footer {
     transform: translateX(-50%);
     background: white;
     color: #c41e3a;
-    width: 100px;
-    height: 100px;
+    width: 5rem;
+    /* min-width: 120px; */
+    height: 5rem;
+    /* min-height: 120px; */
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     font-weight: bold;
-    font-size: 18px;
+    font-size: 1rem;
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: break-word;
+    padding: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     top: 0;
     border: 4px solid #f4d03f;
@@ -460,9 +549,11 @@ footer {
 
     .timeline-year {
         left: 20px;
-        width: 60px;
-        height: 60px;
-        font-size: 14px;
+        /* width: 76px;
+        min-width: 76px;
+        height: 76px;
+        min-height: 76px; */
+        padding: 8px;
     }
 
     .timeline-text {

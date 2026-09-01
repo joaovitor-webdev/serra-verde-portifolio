@@ -15,10 +15,17 @@
     <!-- HEADER -->
     <header>
         <div class="header-content">
-            <a href="#home" class="navbar-logo">
+            <a href="#hero" class="navbar-logo">
                  <img src="./assets/img/logo.webp" alt="Logo Cachaça Serra verde">
             </a>
-            <nav>
+
+            <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav">
                 <a href="#hero">
                     Início
                 </a>
@@ -69,7 +76,9 @@
     <!-- PORTFOLIO SECTION -->
     <section id="portfolio" class="portfolio-section">
         <div class="portfolio-content">
-            <h2 class="section-title">PORTFÓLIO DE PRODUTOS</h2>
+            <h2 class="section-title">
+                Portifólio de Produtos
+            </h2>
             <div class="divider"></div>
             <p class="section-subtitle">
                 Para facilitar a compreensão e comportamento dos nossos produtos dentro do mercado, 
@@ -130,13 +139,15 @@
 
     <!-- FEATURED SECTION -->
     <section class="featured-section">
-        <h2 class="featured-title">QUALIDADE E TRADIÇÃO</h2>
-        <p class="featured-text">
-            Engenho Serra Verde mantém a tradição de produção de cachaça artesanal 
-            com os mais altos padrões de qualidade. Cada garrafa é um reflexo do 
-            nosso compromisso com a excelência.
-        </p>
-        <a href="#historia" class="btn-primary" style="background: #f4d03f; color: #1a472a;">Conhecer Nossa História</a>
+        <div class="featured-content">
+            <h2 class="featured-title">QUALIDADE E TRADIÇÃO</h2>
+            <p class="featured-text">
+                Engenho Serra Verde mantém a tradição de produção de cachaça artesanal 
+                com os mais altos padrões de qualidade. Cada garrafa é um reflexo do 
+                nosso compromisso com a excelência.
+            </p>
+            <a href="#historia" class="btn-primary" style="background: #f4d03f; color: #1a472a;">Conhecer Nossa História</a>
+        </div>
     </section>
 
     <!-- HISTÓRIA SECTION -->
@@ -197,7 +208,7 @@
                 </div>
 
                 <div class="timeline-item">
-                    <div class="timeline-year">1984 - Atualmente</div>
+                    <div class="timeline-year">1984 - Dias atuais</div>
                     <div class="timeline-text">
                         <h3>Legado Preservado</h3>
                         <p>
@@ -221,19 +232,39 @@
 
         <div class="contact-content">
             <div class="contact-item">
-                <h3>📞 VENDAS</h3>
+                <i class="fa-solid fa-phone"></i>
+                <h3>VENDAS</h3>
                 <p>Entre em contato para informações sobre nossos produtos</p>
-                <p style="font-weight: bold; margin-top: 10px;">(82) 3841-1547</p>
+                <p style="color: #1a472a; font-weight: bold; margin-top: 10px; display: inline-block;">
+                    (81) 98927-4123
+                </p>
             </div>
+
             <div class="contact-item">
-                <h3>💬 WHATSAPP</h3>
-                <p>Fale com nosso atendimento via WhatsApp</p>
-                <p style="font-weight: bold; margin-top: 10px;">(82) 99133-5820</p>
+                <i class="fa-brands fa-whatsapp"></i>
+                <h3>WHATSAPP</h3>
+                <p>Atendimento via WhatsApp</p>
+                <a href="https://api.whatsapp.com/send?phone=5581989274123" title="WhatsApp" target="_blank" style="color: #1a472a; font-weight: bold; margin-top: 10px; display: inline-block;">
+                    (81) 98927-4123
+                </a>
             </div>
+
             <div class="contact-item">
-                <h3>📍 LOCALIZAÇÃO</h3>
+                <i class="fa-brands fa-instagram"></i>
+                <h3>INSTAGRAM</h3>
+                <p>Siga nossas novidades e atualizações</p>
+                <a href="https://www.instagram.com/cachacaengenhoserraverdeofc/" title="Instagram" target="_blank" style="color: #1a472a; font-weight: bold; margin-top: 10px; display: inline-block;">
+                    @cachacaengenhoserraverdeofc
+                </a>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>LOCALIZAÇÃO</h3>
                 <p>Engenho Serra Verde</p>
-                <p style="font-weight: bold; margin-top: 10px;">Mata Norte - PE</p>
+                <p style="color: #1a472a; font-weight: bold; margin-top: 10px; display: inline-block;">
+                    Timbaúba - PE
+                </p>
             </div>
         </div>
     </section>
@@ -245,5 +276,34 @@
             <p>Venda proibida para menores de 18 anos</p>
         </div>
     </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainNav = document.querySelector('.main-nav');
+
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = mainNav.classList.toggle('open');
+                menuToggle.classList.toggle('active', isOpen);
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            mainNav.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mainNav.classList.remove('open');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    mainNav.classList.remove('open');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+    </script>
 </body>
 </html>
